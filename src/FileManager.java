@@ -2,10 +2,7 @@ import java.io.*;
 import java.util.ArrayList;
 
 public class FileManager {
-
     private static final String FILE_NAME = "students.txt";
-
-    // Save Students to File
     public static void saveStudents(ArrayList<Student> students) {
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
@@ -26,15 +23,12 @@ public class FileManager {
 
         }
     }
-
-    // Load Students from File
     public static ArrayList<Student> loadStudents() {
 
         ArrayList<Student> students = new ArrayList<>();
 
         File file = new File(FILE_NAME);
 
-        // If file doesn't exist, return empty list
         if (!file.exists()) {
             return students;
         }
@@ -44,10 +38,7 @@ public class FileManager {
             String line;
 
             while ((line = reader.readLine()) != null) {
-
                 String[] data = line.split(",");
-
-                // Skip invalid lines
                 if (data.length != 3) {
                     continue;
                 }
